@@ -47,7 +47,7 @@ function Quartos() {
         <div className="container-site pb-14 pt-32">
           <p className="eyebrow">Acomodações</p>
           <h1 className="mt-4 text-5xl md:text-6xl">Nossas acomodações</h1>
-          <p className="mt-4 max-w-lg opacity-85">
+          <p className="mt-4 max-w-lg opacity-85 [@media(width>768px)]:text-xl">
             Espaços preparados para proporcionar conforto, tranquilidade e praticidade.
           </p>
         </div>
@@ -58,12 +58,12 @@ function Quartos() {
           <h2 className="text-4xl md:text-5xl">Conforto para sua estadia</h2>
           <div className="space-y-4 leading-relaxed text-muted-foreground">
             <p>
-              O Hotel Moreno conta com quartos, oferecendo ambientes acolhedores, decoração contemporânea e
-              comodidades pensadas para proporcionar uma experiência agradável.
+              O Hotel Moreno conta com quartos, oferecendo ambientes acolhedores e comodidades
+              pensadas para proporcionar uma experiência agradável.
             </p>
             <p>
-              As acomodações combinam conforto, mobiliário funcional e ambientes organizados para receber nossos
-              hóspedes.
+              As acomodações combinam conforto, mobiliário funcional e ambientes organizados para
+              receber nossos hóspedes.
             </p>
           </div>
         </Reveal>

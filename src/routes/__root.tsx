@@ -20,7 +20,7 @@ const HOTEL_SCHEMA = {
   "@type": "Hotel",
   name: "Hotel Moreno",
   telephone: "+55-17-3546-1608",
-  email: "recepcao@hotelmoreno.com.br",
+  email: "hotelmorenoitajobi@gmail.com",
   numberOfRooms: 31,
   address: {
     "@type": "PostalAddress",

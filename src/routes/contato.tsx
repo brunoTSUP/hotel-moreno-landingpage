@@ -1,12 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ArrowRight, Instagram, Loader2, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { ArrowRight, Instagram, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 import { referenceBtn as btn } from "@/components/ui/btn";
 import { Reveal } from "@/components/layout/Reveal";
-import { WhatsAppIcon } from "@/components/layout/WhatsAppButton";
 import { HOTEL } from "@/lib/site";
-import { EMAIL_RE, getContactApiUrl, sendContact } from "@/lib/contact-api";
-import { cn } from "@/lib/utils";
 
 const TITLE = "Contato e Localização | Hotel Moreno - Itajobi SP";
 const DESC =
@@ -48,15 +45,15 @@ function Contato() {
       </section>
 
       <section className="py-6">
-        <div className="container-site grid gap-14 lg:grid-cols-[1fr_1.4fr]">
+        <div className="container-site">
           <Reveal className="min-w-0">
-            <ul className="divide-y divide-border">
+            <ul className="grid gap-x-12 gap-y-8 md:grid-cols-2 md:gap-y-10 lg:grid-cols-3">
               {CONTACTS.map((c) => (
                 <li key={c.label}>
                   <a
                     href={c.href}
                     {...(c.ext ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                    className="group flex gap-4 py-6"
+                    className="group flex gap-4 py-3"
                   >
                     <c.icon className="mt-1 h-5 w-5 shrink-0 text-accent" strokeWidth={1.5} aria-hidden="true" />
                     <span className="min-w-0">
@@ -70,163 +67,10 @@ function Contato() {
               ))}
             </ul>
           </Reveal>
-          <Reveal delay={120} className="min-w-0">
-            <ContactForm />
-          </Reveal>
         </div>
       </section>
 
       <MapSection />
-    </div>
-  );
-}
-
-type Fields = { name: string; email: string; phone: string; subject: string; message: string };
-const EMPTY: Fields = { name: "", email: "", phone: "", subject: "Informações gerais", message: "" };
-
-function validate(f: Fields) {
-  const e: Partial<Record<keyof Fields, string>> = {};
-  if (!f.name.trim()) e.name = "Informe seu nome completo.";
-  if (!f.email.trim()) e.email = "Informe seu e-mail.";
-  else if (!EMAIL_RE.test(f.email.trim())) e.email = "Informe um e-mail válido.";
-  if (!f.message.trim()) e.message = "Escreva sua mensagem.";
-  return e;
-}
-
-const inputCls =
-  "mt-2 block w-full rounded-md border border-input bg-surface px-4 py-3 text-base outline-none transition-colors focus:border-foreground focus:ring-2 focus:ring-ring/20";
-
-function ContactForm() {
-  const [f, setF] = useState<Fields>(EMPTY);
-  const [errors, setErrors] = useState<Partial<Record<keyof Fields, string>>>({});
-  const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
-  const [configured, setConfigured] = useState(true);
-  useEffect(() => setConfigured(getContactApiUrl() !== null), []);
-
-  const set = (k: keyof Fields) => (e: { target: { value: string } }) => setF((p) => ({ ...p, [k]: e.target.value }));
-
-  async function onSubmit(e: FormEvent) {
-    e.preventDefault();
-    if (status === "sending") return;
-    const errs = validate(f);
-    setErrors(errs);
-    if (Object.keys(errs).length) return;
-    setStatus("sending");
-    const res = await sendContact({
-      name: f.name.trim(),
-      email: f.email.trim(),
-      phone: f.phone.trim(),
-      subject: f.subject,
-      message: f.message.trim(),
-    });
-    if (res.ok) {
-      setStatus("success");
-      setF(EMPTY);
-    } else {
-      if (res.reason === "not_configured") setConfigured(false);
-      setStatus("error");
-    }
-  }
-
-  if (status === "success") {
-    return (
-      <div role="status" className="rounded-lg bg-surface p-10 shadow-soft">
-        <h2 className="text-3xl">Mensagem enviada</h2>
-        <p className="mt-3 text-muted-foreground">Obrigado pelo contato! Nossa equipe responderá em breve.</p>
-        <button type="button" onClick={() => setStatus("idle")} className={cn(btn({ variant: "outline" }), "mt-6")}>
-          Enviar outra mensagem
-        </button>
-      </div>
-    );
-  }
-
-  return (
-    <form noValidate onSubmit={onSubmit} className="rounded-lg bg-surface p-6 shadow-soft md:p-10">
-      <h2 className="text-3xl">Envie uma mensagem</h2>
-
-      {!configured && (
-        <div role="alert" className="mt-6 rounded-md border border-accent/30 bg-accent/5 p-4 text-sm">
-          O envio online ainda não está disponível. Fale com a gente pelo WhatsApp para uma resposta rápida.
-          <a
-            href={HOTEL.whatsappMessageHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-3 flex items-center gap-2 font-medium text-accent"
-          >
-            <WhatsAppIcon className="h-4 w-4" /> Conversar pelo WhatsApp <ArrowRight className="h-4 w-4" />
-          </a>
-        </div>
-      )}
-      {configured && status === "error" && (
-        <div role="alert" className="mt-6 rounded-md border border-accent/30 bg-accent/5 p-4 text-sm">
-          Não foi possível enviar sua mensagem agora. Tente novamente ou fale conosco pelo{" "}
-          <a href={HOTEL.whatsappMessageHref} target="_blank" rel="noopener noreferrer" className="font-medium text-accent underline">
-            WhatsApp
-          </a>
-          .
-        </div>
-      )}
-
-      <div className="mt-8 grid gap-5 sm:grid-cols-2">
-        <Field label="Nome completo" required error={errors.name} className="sm:col-span-2">
-          <input id="name" autoComplete="name" value={f.name} onChange={set("name")} className={inputCls} aria-invalid={!!errors.name} aria-describedby={errors.name ? "name-err" : undefined} />
-        </Field>
-        <Field label="E-mail" required error={errors.email} id="email">
-          <input id="email" type="email" autoComplete="email" value={f.email} onChange={set("email")} className={inputCls} aria-invalid={!!errors.email} aria-describedby={errors.email ? "email-err" : undefined} />
-        </Field>
-        <Field label="Telefone / WhatsApp" id="phone">
-          <input id="phone" type="tel" autoComplete="tel" value={f.phone} onChange={set("phone")} className={inputCls} />
-        </Field>
-        <Field label="Assunto" id="subject" className="sm:col-span-2">
-          <select id="subject" value={f.subject} onChange={set("subject")} className={inputCls}>
-            <option>Informações gerais</option>
-            <option>Consultar disponibilidade</option>
-            <option>Outros</option>
-          </select>
-        </Field>
-        <Field label="Mensagem" required error={errors.message} id="message" className="sm:col-span-2">
-          <textarea id="message" rows={5} value={f.message} onChange={set("message")} className={inputCls} aria-invalid={!!errors.message} aria-describedby={errors.message ? "message-err" : undefined} />
-        </Field>
-      </div>
-      <button type="submit" disabled={status === "sending"} className={cn(btn(), "mt-8 w-full sm:w-auto")}>
-        {status === "sending" ? (
-          <>
-            <Loader2 className="h-4 w-4 animate-spin" /> Enviando…
-          </>
-        ) : (
-          "Enviar mensagem"
-        )}
-      </button>
-    </form>
-  );
-}
-
-function Field({
-  label,
-  required,
-  error,
-  id = "name",
-  className,
-  children,
-}: {
-  label: string;
-  required?: boolean | undefined;
-  error?: string | undefined;
-  id?: string;
-  className?: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <div className={className}>
-      <label htmlFor={id} className="text-sm font-medium">
-        {label} {required && <span className="text-accent">*</span>}
-      </label>
-      {children}
-      {error && (
-        <p id={`${id}-err`} className="mt-1.5 text-sm text-destructive">
-          {error}
-        </p>
-      )}
     </div>
   );
 }

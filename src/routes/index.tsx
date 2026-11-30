@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { useState } from "react";
 import {
   ArrowRight,
   CarFront,
@@ -12,6 +13,13 @@ import {
 import { referenceBtn as btn } from "@/components/ui/btn";
 import { Reveal } from "@/components/layout/Reveal";
 import { CtaSection } from "@/components/layout/CtaSection";
+import {
+  Drawer,
+  DrawerContent,
+  DrawerDescription,
+  DrawerHeader,
+  DrawerTitle,
+} from "@/components/ui/drawer";
 import { HOTEL, PHOTOS } from "@/lib/site";
 
 const TITLE = "Hotel Moreno | Hotel e Hospedagem em Itajobi - SP";
@@ -41,19 +49,23 @@ const FEATURES = [
   {
     icon: Coffee,
     title: "Buffet de café da manhã",
-    text: "Comece o dia com mais conforto e tranquilidade.",
+    text: "Comece o dia com mais sabor e energia.",
   },
-  { icon: Elevator, title: "Elevador", text: "Mais agilidade na sua locomoção." },
+  {
+    icon: Elevator,
+    title: "Elevador",
+    text: "Mais praticidade e acessibilidade na sua locomoção.",
+  },
   {
     icon: CarFront,
     title: "Estacionamento no local",
-    text: "Mais comodidade para quem viaja de carro.",
+    text: "Mais comodidade e segurança para quem viaja de carro.",
   },
-  { icon: Wifi, title: "Wi-Fi Grátis", text: "Conectividade e praticidade durante sua estadia." },
+  { icon: Wifi, title: "Wi-Fi Grátis", text: "Conectividade garantida durante sua estadia." },
   {
     icon: KeyRound,
     title: "Fechaduras eletrônicas",
-    text: "Mais praticidade e segurança no acesso aos quartos.",
+    text: "Mais praticidade no acesso aos quartos.",
   },
   {
     icon: Snowflake,
@@ -81,6 +93,8 @@ const FEATURED = [
 ];
 
 function Home() {
+  const [isBreakfastDrawerOpen, setIsBreakfastDrawerOpen] = useState(false);
+
   return (
     <>
       {/* Hero */}
@@ -143,10 +157,10 @@ function Home() {
             <p className="mt-6 leading-relaxed text-muted-foreground">
               Seja a trabalho, a passeio, de passagem pela cidade ou para aproveitar uma pausa na
               rotina, o Hotel Moreno oferece uma opção prática e acolhedora para diferentes
-              necessidades de hospedagem
+              necessidades de hospedagem.
             </p>
             <p className="mt-4 leading-relaxed text-muted-foreground">
-              Estamos preparados para receber você
+              Estamos preparados para receber você.
             </p>
           </Reveal>
           <Reveal delay={150}>
@@ -173,19 +187,57 @@ function Home() {
             </p>
           </Reveal>
           <ul className="mt-16 grid gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
-            {FEATURES.map((f, i) => (
-              <li key={f.title} className="bg-background">
-                <Reveal
-                  delay={i * 60}
-                  className="h-full p-8 transition-colors duration-300 hover:bg-surface"
+            {FEATURES.map((f, i) => {
+              const isBreakfast = f.icon === Coffee;
+
+              return (
+                <li
+                  key={f.title}
+                  className={`bg-background ${isBreakfast ? "cursor-pointer transition-colors hover:bg-surface" : ""}`}
+                  onClick={isBreakfast ? () => setIsBreakfastDrawerOpen(true) : undefined}
+                  onKeyDown={
+                    isBreakfast
+                      ? (event) => {
+                          if (event.key === "Enter" || event.key === " ") {
+                            event.preventDefault();
+                            setIsBreakfastDrawerOpen(true);
+                          }
+                        }
+                      : undefined
+                  }
+                  role={isBreakfast ? "button" : undefined}
+                  tabIndex={isBreakfast ? 0 : undefined}
+                  aria-haspopup={isBreakfast ? "dialog" : undefined}
                 >
-                  <f.icon className="h-7 w-7 text-accent" strokeWidth={1.4} aria-hidden="true" />
-                  <h3 className="mt-6 text-xl">{f.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{f.text}</p>
-                </Reveal>
-              </li>
-            ))}
+                  <Reveal
+                    delay={i * 60}
+                    className="h-full p-8 transition-colors duration-300 hover:bg-surface"
+                  >
+                    <f.icon className="h-7 w-7 text-accent" strokeWidth={1.4} aria-hidden="true" />
+                    <h3 className="mt-6 text-xl">{f.title}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{f.text}</p>
+                  </Reveal>
+                </li>
+              );
+            })}
           </ul>
+
+          <Drawer open={isBreakfastDrawerOpen} onOpenChange={setIsBreakfastDrawerOpen}>
+            <DrawerContent className="border-border bg-surface">
+              <DrawerHeader className="container-site px-6 pb-10 pt-8 text-left sm:px-8">
+                <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-full bg-accent/10 text-accent">
+                  <Coffee className="h-6 w-6" strokeWidth={1.4} aria-hidden="true" />
+                </div>
+                <DrawerTitle className="text-2xl">Buffet de café da manhã</DrawerTitle>
+                <DrawerDescription className="mt-5 max-w-2xl space-y-3 text-base leading-relaxed">
+                  <span className="block">
+                    Durante a semana, o café da manhã é servido das 06h30 às 10h00.
+                  </span>
+                  <span className="block">Nos finais de semana e feriados, das 07:00 às 11h.</span>
+                </DrawerDescription>
+              </DrawerHeader>
+            </DrawerContent>
+          </Drawer>
         </div>
       </section>
 

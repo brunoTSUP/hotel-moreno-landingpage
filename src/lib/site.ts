@@ -6,7 +6,7 @@ export const HOTEL = {
   whatsappDisplay: "(17) 99715-1608",
   phoneDisplay: "(17) 3546-1608",
   phoneHref: "tel:+551735461608",
-  email: "recepcao@hotelmoreno.com.br",
+  email: "hotelmorenoitajobi@gmail.com",
   instagram: "@hotel_moreno.itajobi",
   instagramHref: "https://www.instagram.com/hotel_moreno.itajobi/",
   whatsappHref: "https://wa.me/5517997151608",

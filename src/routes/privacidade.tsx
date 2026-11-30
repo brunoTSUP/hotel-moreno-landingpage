@@ -29,8 +29,8 @@ function Privacidade() {
         </p>
         <h2 className="pt-4 text-2xl text-foreground">Informações enviadas por você</h2>
         <p>
-          Ao utilizar o formulário de contato, você nos envia nome, e-mail, telefone (opcional), assunto e mensagem.
-          Esses dados são usados apenas para responder ao seu contato.
+          Ao entrar em contato por e-mail, telefone ou WhatsApp, as informações que você compartilhar serão usadas
+          apenas para responder ao seu contato.
         </p>
         <h2 className="pt-4 text-2xl text-foreground">Serviços de terceiros</h2>
         <p>
