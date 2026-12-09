@@ -323,7 +323,17 @@ function Home() {
               <span>{HOTEL.fullAddress}</span>
             </p>
           </div>
-          <div className="flex flex-col items-start gap-6 md:items-end">
+          <div className="flex w-full flex-col items-start gap-6 md:w-72 md:items-end lg:w-80">
+            <div className="h-48 w-full overflow-hidden rounded-lg border border-border bg-muted">
+              <iframe
+                title="Mapa com a localização do Hotel Moreno"
+                src={HOTEL.mapsEmbed}
+                className="h-full w-full border-0"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                allowFullScreen
+              />
+            </div>
             <a href={HOTEL.mapsHref} target="_blank" rel="noopener noreferrer" className={btn()}>
               Como chegar <ArrowRight className="h-4 w-4" />
             </a>
