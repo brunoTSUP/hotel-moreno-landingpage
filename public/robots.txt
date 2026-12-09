@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.hotelmoreno.com.br/sitemap.xml
+Sitemap: https://hotelmoreno.com.br/sitemap.xml

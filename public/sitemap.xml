@@ -1,8 +1,4 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Substitua https://www.hotelmoreno.com.br pelo domínio oficial quando configurado -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://www.hotelmoreno.com.br/</loc></url>
-  <url><loc>https://www.hotelmoreno.com.br/quartos</loc></url>
-  <url><loc>https://www.hotelmoreno.com.br/contato</loc></url>
-  <url><loc>https://www.hotelmoreno.com.br/privacidade</loc></url>
+  <url><loc>https://hotelmoreno.com.br/</loc></url>
 </urlset>
