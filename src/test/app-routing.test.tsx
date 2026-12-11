@@ -37,7 +37,7 @@ describe("App routing", () => {
 
   it.each([
     ["/", /Seu descanso merece um lugar/, "Hotel Moreno | Hotel e Hospedagem em Itajobi - SP"],
-    ["/quartos/", "Nossas acomodações", "Quartos e Acomodações | Hotel Moreno - Itajobi SP"],
+    ["/acomodacoes/", "Nossas acomodações", "Quartos e Acomodações | Hotel Moreno - Itajobi SP"],
     ["/contato/", "Entre em contato", "Contato e Localização | Hotel Moreno - Itajobi SP"],
     [
       "/privacidade/",

@@ -133,11 +133,11 @@ function Home() {
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
               <Link
-                to="/quartos"
+                to="/acomodacoes"
                 className="inline-flex min-h-11 items-center justify-center gap-2 text-sm text-foreground underline decoration-accent/40 underline-offset-8 transition-colors hover:text-accent hover:decoration-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
               >
                 <span className="md:hidden">Ver acomodações</span>
-                <span className="hidden md:inline">Conhecer nossos quartos</span>
+                <span className="hidden md:inline">Conhecer nossas acomodações</span>
               </Link>
             </div>
           </div>
@@ -253,7 +253,7 @@ function Home() {
                 confortável.
               </p>
             </div>
-            <Link to="/quartos" className={btn({ variant: "outline" })}>
+            <Link to="/acomodacoes" className={btn({ variant: "outline" })}>
               Ver as acomodações <ArrowRight className="h-4 w-4" />
             </Link>
           </Reveal>

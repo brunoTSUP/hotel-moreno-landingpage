@@ -10,13 +10,18 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AcomodacoesRouteImport } from './routes/acomodacoes'
 import { Route as ContatoRouteImport } from './routes/contato'
 import { Route as PrivacidadeRouteImport } from './routes/privacidade'
-import { Route as QuartosRouteImport } from './routes/quartos'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AcomodacoesRoute = AcomodacoesRouteImport.update({
+  id: '/acomodacoes',
+  path: '/acomodacoes',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContatoRoute = ContatoRouteImport.update({
@@ -29,44 +34,39 @@ const PrivacidadeRoute = PrivacidadeRouteImport.update({
   path: '/privacidade',
   getParentRoute: () => rootRouteImport,
 } as any)
-const QuartosRoute = QuartosRouteImport.update({
-  id: '/quartos',
-  path: '/quartos',
-  getParentRoute: () => rootRouteImport,
-} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/acomodacoes': typeof AcomodacoesRoute
   '/contato': typeof ContatoRoute
   '/privacidade': typeof PrivacidadeRoute
-  '/quartos': typeof QuartosRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/acomodacoes': typeof AcomodacoesRoute
   '/contato': typeof ContatoRoute
   '/privacidade': typeof PrivacidadeRoute
-  '/quartos': typeof QuartosRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/acomodacoes': typeof AcomodacoesRoute
   '/contato': typeof ContatoRoute
   '/privacidade': typeof PrivacidadeRoute
-  '/quartos': typeof QuartosRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/contato' | '/privacidade' | '/quartos'
+  fullPaths: '/' | '/acomodacoes' | '/contato' | '/privacidade'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/contato' | '/privacidade' | '/quartos'
-  id: '__root__' | '/' | '/contato' | '/privacidade' | '/quartos'
+  to: '/' | '/acomodacoes' | '/contato' | '/privacidade'
+  id: '__root__' | '/' | '/acomodacoes' | '/contato' | '/privacidade'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AcomodacoesRoute: typeof AcomodacoesRoute
   ContatoRoute: typeof ContatoRoute
   PrivacidadeRoute: typeof PrivacidadeRoute
-  QuartosRoute: typeof QuartosRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -76,6 +76,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/acomodacoes': {
+      id: '/acomodacoes'
+      path: '/acomodacoes'
+      fullPath: '/acomodacoes'
+      preLoaderRoute: typeof AcomodacoesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contato': {
@@ -92,21 +99,14 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PrivacidadeRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/quartos': {
-      id: '/quartos'
-      path: '/quartos'
-      fullPath: '/quartos'
-      preLoaderRoute: typeof QuartosRouteImport
-      parentRoute: typeof rootRouteImport
-    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AcomodacoesRoute: AcomodacoesRoute,
   ContatoRoute: ContatoRoute,
   PrivacidadeRoute: PrivacidadeRoute,
-  QuartosRoute: QuartosRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

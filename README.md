@@ -64,7 +64,7 @@ O comando `preview` destina-se exclusivamente à validação local do build de p
 O build gera os seguintes arquivos:
 
 - `index.html`
-- `quartos/index.html`
+- `acomodacoes/index.html`
 - `contato/index.html`
 - `privacidade/index.html`
 - `404.html`

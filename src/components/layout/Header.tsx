@@ -8,7 +8,7 @@ const headerCta =
 
 const NAV = [
   { to: "/", label: "Início" },
-  { to: "/quartos", label: "Quartos" },
+  { to: "/acomodacoes", label: "Acomodações" },
 ] as const;
 
 export function Header() {

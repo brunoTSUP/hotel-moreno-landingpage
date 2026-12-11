@@ -87,17 +87,35 @@ export const PHOTOS = {
     w: 1600,
     h: 1200,
   },
-  quartoQuadroPequeno: {
-    src: "/images/quarto-quadro-pequeno.jpeg",
-    alt: "Quarto com quadro pequeno na parede",
-    w: 900,
-    h: 1600,
-  },
   quartoCompleto: {
     src: "/images/quarto-completo.jpeg",
-    alt: "Quarto com to dos os itens essenciais",
+    alt: "Quarto com cama de casal, ar-condicionado, televisão e bancada de trabalho",
     w: 1200,
     h: 1600,
+  },
+  quartoCabeceiraCinza: {
+    src: "/images/quarto-casal-solteiro-cabeceira-cinza.jpeg",
+    alt: "Quarto com cama de casal, cama de solteiro e cabeceira cinza",
+    w: 1280,
+    h: 960,
+  },
+  banheiroBancadaBox: {
+    src: "/images/banheiro-bancada-granito-box-vidro.jpeg",
+    alt: "Banheiro com bancada de granito preto, espelho redondo e box de vidro",
+    w: 1280,
+    h: 960,
+  },
+  quartoArCondicionado: {
+    src: "/images/quarto-casal-solteiro-ar-condicionado.jpeg",
+    alt: "Quarto com cama de casal, cama de solteiro e ar-condicionado acima da janela",
+    w: 1280,
+    h: 960,
+  },
+  quartoCasalBancada: {
+    src: "/images/quarto-casal-bancada-televisao.jpeg",
+    alt: "Quarto com cama de casal, bancada de trabalho, cadeira e televisão",
+    w: 1280,
+    h: 960,
   },
 } satisfies Record<string, Photo>;
 
@@ -109,6 +127,9 @@ export const GALLERY: Photo[] = [
   PHOTOS.quartoBanheiro,
   PHOTOS.pia,
   PHOTOS.varanda,
-  PHOTOS.quartoQuadroPequeno,
   PHOTOS.quartoCompleto,
+  PHOTOS.quartoCabeceiraCinza,
+  PHOTOS.banheiroBancadaBox,
+  PHOTOS.quartoArCondicionado,
+  PHOTOS.quartoCasalBancada,
 ];

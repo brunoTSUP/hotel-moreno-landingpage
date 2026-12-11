@@ -9,7 +9,7 @@ const TITLE = "Quartos e Acomodações | Hotel Moreno - Itajobi SP";
 const DESC =
   "Conheça as acomodações do Hotel Moreno em Itajobi. Quartos confortáveis com ar-condicionado, TV, frigobar e banheiro privativo.";
 
-export const Route = createFileRoute("/quartos")({
+export const Route = createFileRoute("/acomodacoes")({
   head: () => ({
     meta: [
       { title: TITLE },
@@ -20,7 +20,7 @@ export const Route = createFileRoute("/quartos")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
-  component: Quartos,
+  component: Acomodacoes,
 });
 
 const ROOM = [
@@ -31,7 +31,7 @@ const ROOM = [
   { icon: Wifi, label: "Wi-Fi" },
 ];
 
-function Quartos() {
+function Acomodacoes() {
   return (
     <div className="reference-page">
       <section className="relative isolate flex min-h-[60vh] items-end overflow-hidden bg-graphite text-graphite-foreground">

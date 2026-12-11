@@ -16,7 +16,7 @@ export function Footer() {
           <p className="eyebrow mb-4">Navegação</p>
           <ul className="space-y-3 text-sm">
             <li><Link to="/" className="opacity-80 hover:opacity-100">Início</Link></li>
-            <li><Link to="/quartos" className="opacity-80 hover:opacity-100">Quartos</Link></li>
+            <li><Link to="/acomodacoes" className="opacity-80 hover:opacity-100">Acomodações</Link></li>
             <li><Link to="/contato" className="opacity-80 hover:opacity-100">Contato</Link></li>
           </ul>
         </nav>
