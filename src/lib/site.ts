@@ -51,6 +51,12 @@ export const PHOTOS = {
     w: 1600,
     h: 1200,
   },
+  quartoJanelaCompleto: {
+    src: "/images/quarto-janela-completo.jpeg",
+    alt: "Quarto iluminado com cama de casal, cama de solteiro, janela para a varanda e escrivaninha",
+    w: 1600,
+    h: 1200,
+  },
   quartoJanelaFechada: {
     src: "/images/quarto-janela-fechada.jpeg",
     alt: "Quarto iluminado com cama de casal, cama de solteiro e janela fechada para a varanda",
@@ -204,7 +210,7 @@ export const PHOTOS = {
 } satisfies Record<string, Photo>;
 
 export const GALLERY: Photo[] = [
-  PHOTOS.quartoJanela,
+  PHOTOS.quartoJanelaCompleto,
   PHOTOS.quartoCasalSolteiro,
   PHOTOS.quartoCasalSolteiroMantasBege,
   PHOTOS.quartoCasalSolteiroEspelho,
