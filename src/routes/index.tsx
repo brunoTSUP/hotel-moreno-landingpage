@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import {
   ArrowRight,
+  Cctv,
   CarFront,
   Coffee,
   createLucideIcon,
@@ -72,6 +73,11 @@ const FEATURES = [
     title: "Ambientes climatizados",
     text: "Mais conforto para seus momentos de descanso.",
   },
+  {
+    icon: Cctv,
+    title: "Câmera de segurança",
+    text: "Mais tranquilidade durante sua estadia.",
+  },
 ];
 
 const FEATURED = [
@@ -86,7 +92,7 @@ const FEATURED = [
     text: "Comodidades que tornam sua estadia mais agradável.",
   },
   {
-    photo: PHOTOS.quartoBranco,
+    photo: PHOTOS.quartoCasalSolteiroMantasBege,
     title: "Atenção aos detalhes",
     text: "Ambientes planejados para receber você.",
   },
@@ -165,10 +171,10 @@ function Home() {
           </Reveal>
           <Reveal delay={150}>
             <img
-              src={PHOTOS.quartoCasalSolteiro.src}
-              alt={PHOTOS.quartoCasalSolteiro.alt}
-              width={PHOTOS.quartoCasalSolteiro.w}
-              height={PHOTOS.quartoCasalSolteiro.h}
+              src={PHOTOS.quartoJanelaFechada.src}
+              alt={PHOTOS.quartoJanelaFechada.alt}
+              width={PHOTOS.quartoJanelaFechada.w}
+              height={PHOTOS.quartoJanelaFechada.h}
               loading="lazy"
               className="aspect-[5/5] w-full rounded-lg object-cover shadow-soft"
             />
@@ -186,7 +192,7 @@ function Home() {
               Uma estrutura preparada para tornar sua experiência ainda mais agradável.
             </p>
           </Reveal>
-          <ul className="mt-16 grid gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="mt-16 grid gap-px overflow-hidden rounded-lg bg-background sm:grid-cols-2 lg:grid-cols-3">
             {FEATURES.map((f, i) => {
               const isBreakfast = f.icon === Coffee;
 

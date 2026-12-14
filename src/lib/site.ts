@@ -40,7 +40,7 @@ export const PHOTOS = {
     h: 625,
   },
   quartoCasalSolteiro: {
-    src: "/images/quarto-casal-solteiro.png",
+    src: "/images/quarto-casal-solteiro.jpeg",
     alt: "Quarto com cama de casal e cama de solteiro, manta vermelha e painel amadeirado",
     w: 1600,
     h: 1200,
@@ -48,6 +48,12 @@ export const PHOTOS = {
   quartoJanela: {
     src: "/images/quarto-janela.jpeg",
     alt: "Quarto iluminado com cama de casal, cama de solteiro e janela para a varanda",
+    w: 1600,
+    h: 1200,
+  },
+  quartoJanelaFechada: {
+    src: "/images/quarto-janela-fechada.jpeg",
+    alt: "Quarto iluminado com cama de casal, cama de solteiro e janela fechada para a varanda",
     w: 1600,
     h: 1200,
   },
@@ -189,12 +195,17 @@ export const PHOTOS = {
     w: 1280,
     h: 960,
   },
+  quartoCasalVinhoTelevisaoBancada: {
+    src: "/images/quarto-casal-manta-vinho-televisao-bancada.jpeg",
+    alt: "Quarto com cama de casal, manta vinho, televisão, bancada, armário aberto e ar-condicionado",
+    w: 1280,
+    h: 960,
+  },
 } satisfies Record<string, Photo>;
 
 export const GALLERY: Photo[] = [
   PHOTOS.quartoJanela,
   PHOTOS.quartoCasalSolteiro,
-  PHOTOS.quartoBranco,
   PHOTOS.quartoCasalSolteiroMantasBege,
   PHOTOS.quartoCasalSolteiroEspelho,
   PHOTOS.quartoCasalSolteiroMantasVermelhas,
@@ -202,6 +213,7 @@ export const GALLERY: Photo[] = [
   PHOTOS.quartoCasalMantaAzulClara,
   PHOTOS.quartoCasalAzulClaroBancadaFrigobar,
   PHOTOS.quartoCasalMantaVinho,
+  PHOTOS.quartoCasalVinhoTelevisaoBancada,
   PHOTOS.quartoCasalMantaAzulFrigobar,
   PHOTOS.quartoCasalMantaAzul,
   PHOTOS.quartoTv,
