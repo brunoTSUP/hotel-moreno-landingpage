@@ -1,0 +1,188 @@
+{
+  "/images/Fachada moderna do Hotel Moreno (1).png": {
+    "src": "/images/optimized/fachada-moderna-do-hotel-moreno-1-1389.webp",
+    "w": 1389,
+    "h": 1132,
+    "srcSet": "/images/optimized/fachada-moderna-do-hotel-moreno-1-320.webp 320w, /images/optimized/fachada-moderna-do-hotel-moreno-1-480.webp 480w, /images/optimized/fachada-moderna-do-hotel-moreno-1-640.webp 640w, /images/optimized/fachada-moderna-do-hotel-moreno-1-960.webp 960w, /images/optimized/fachada-moderna-do-hotel-moreno-1-1389.webp 1389w"
+  },
+  "/images/fachada-completa-hero.webp": {
+    "src": "/images/fachada-completa-hero.webp",
+    "w": 1024,
+    "h": 1536,
+    "srcSet": "/images/optimized/fachada-completa-hero-320.webp 320w, /images/fachada-completa-hero.webp 1024w"
+  },
+  "/images/fachada.jpeg": {
+    "src": "/images/fachada.jpeg",
+    "w": 375,
+    "h": 625,
+    "srcSet": "/images/fachada.jpeg 375w"
+  },
+  "/images/quarto-casal-solteiro.jpeg": {
+    "src": "/images/quarto-casal-solteiro.jpeg",
+    "w": 1280,
+    "h": 960,
+    "srcSet": "/images/optimized/quarto-casal-solteiro-320.webp 320w, /images/quarto-casal-solteiro.jpeg 1280w"
+  },
+  "/images/quarto-janela.jpeg": {
+    "src": "/images/quarto-janela.jpeg",
+    "w": 1280,
+    "h": 960,
+    "srcSet": "/images/optimized/quarto-janela-320.webp 320w, /images/quarto-janela.jpeg 1280w"
+  },
+  "/images/quarto-janela-completo.jpeg": {
+    "src": "/images/quarto-janela-completo.jpeg",
+    "w": 1280,
+    "h": 960,
+    "srcSet": "/images/optimized/quarto-janela-completo-320.webp 320w, /images/quarto-janela-completo.jpeg 1280w"
+  },
+  "/images/quarto-janela-fechada.jpeg": {
+    "src": "/images/quarto-janela-fechada.jpeg",
+    "w": 1280,
+    "h": 960,
+    "srcSet": "/images/optimized/quarto-janela-fechada-320.webp 320w, /images/quarto-janela-fechada.jpeg 1280w"
+  },
+  "/images/quarto-branco.jpeg": {
+    "src": "/images/quarto-branco.jpeg",
+    "w": 1600,
+    "h": 1200,
+    "srcSet": "/images/optimized/quarto-branco-320.webp 320w, /images/quarto-branco.jpeg 1600w"
+  },
+  "/images/quarto-tv-frigobar.jpeg": {
+    "src": "/images/quarto-tv-frigobar.jpeg",
+    "w": 1448,
+    "h": 1086,
+    "srcSet": "/images/optimized/quarto-tv-frigobar-320.webp 320w, /images/quarto-tv-frigobar.jpeg 1448w"
+  },
+  "/images/banheiro.jpeg": {
+    "src": "/images/banheiro.jpeg",
+    "w": 1086,
+    "h": 1448,
+    "srcSet": "/images/optimized/banheiro-320.webp 320w, /images/banheiro.jpeg 1086w"
+  },
+  "/images/quarto-banheiro.png": {
+    "src": "/images/optimized/quarto-banheiro-967.webp",
+    "w": 967,
+    "h": 1448,
+    "srcSet": "/images/optimized/quarto-banheiro-320.webp 320w, /images/optimized/quarto-banheiro-480.webp 480w, /images/optimized/quarto-banheiro-640.webp 640w, /images/optimized/quarto-banheiro-967.webp 967w"
+  },
+  "/images/varanda.jpeg": {
+    "src": "/images/varanda.jpeg",
+    "w": 1086,
+    "h": 1448,
+    "srcSet": "/images/optimized/varanda-320.webp 320w, /images/varanda.jpeg 1086w"
+  },
+  "/images/pia-espelho.jpeg": {
+    "src": "/images/pia-espelho.jpeg",
+    "w": 1600,
+    "h": 1200,
+    "srcSet": "/images/optimized/pia-espelho-320.webp 320w, /images/pia-espelho.jpeg 1600w"
+  },
+  "/images/quarto-completo.jpeg": {
+    "src": "/images/quarto-completo.jpeg",
+    "w": 1280,
+    "h": 960,
+    "srcSet": "/images/optimized/quarto-completo-320.webp 320w, /images/quarto-completo.jpeg 1280w"
+  },
+  "/images/quarto-casal-solteiro-cabeceira-cinza.jpeg": {
+    "src": "/images/quarto-casal-solteiro-cabeceira-cinza.jpeg",
+    "w": 1280,
+    "h": 960,
+    "srcSet": "/images/optimized/quarto-casal-solteiro-cabeceira-cinza-320.webp 320w, /images/quarto-casal-solteiro-cabeceira-cinza.jpeg 1280w"
+  },
+  "/images/banheiro-bancada-granito-box-vidro.jpeg": {
+    "src": "/images/banheiro-bancada-granito-box-vidro.jpeg",
+    "w": 1280,
+    "h": 960,
+    "srcSet": "/images/optimized/banheiro-bancada-granito-box-vidro-320.webp 320w, /images/banheiro-bancada-granito-box-vidro.jpeg 1280w"
+  },
+  "/images/quarto-casal-solteiro-ar-condicionado.jpeg": {
+    "src": "/images/quarto-casal-solteiro-ar-condicionado.jpeg",
+    "w": 1280,
+    "h": 960,
+    "srcSet": "/images/optimized/quarto-casal-solteiro-ar-condicionado-320.webp 320w, /images/quarto-casal-solteiro-ar-condicionado.jpeg 1280w"
+  },
+  "/images/quarto-casal-bancada-televisao.jpeg": {
+    "src": "/images/quarto-casal-bancada-televisao.jpeg",
+    "w": 1280,
+    "h": 960,
+    "srcSet": "/images/optimized/quarto-casal-bancada-televisao-320.webp 320w, /images/quarto-casal-bancada-televisao.jpeg 1280w"
+  },
+  "/images/quarto-casal-manta-azul-cabeceira-cinza.jpeg": {
+    "src": "/images/quarto-casal-manta-azul-cabeceira-cinza.jpeg",
+    "w": 1280,
+    "h": 960,
+    "srcSet": "/images/optimized/quarto-casal-manta-azul-cabeceira-cinza-320.webp 320w, /images/quarto-casal-manta-azul-cabeceira-cinza.jpeg 1280w"
+  },
+  "/images/quarto-casal-solteiro-mantas-bege-janela.jpeg": {
+    "src": "/images/quarto-casal-solteiro-mantas-bege-janela.jpeg",
+    "w": 1280,
+    "h": 960,
+    "srcSet": "/images/optimized/quarto-casal-solteiro-mantas-bege-janela-320.webp 320w, /images/quarto-casal-solteiro-mantas-bege-janela.jpeg 1280w"
+  },
+  "/images/quarto-casal-solteiro-espelho-parede.jpeg": {
+    "src": "/images/quarto-casal-solteiro-espelho-parede.jpeg",
+    "w": 1280,
+    "h": 960,
+    "srcSet": "/images/optimized/quarto-casal-solteiro-espelho-parede-320.webp 320w, /images/quarto-casal-solteiro-espelho-parede.jpeg 1280w"
+  },
+  "/images/quarto-casal-solteiro-mantas-vermelhas-almofadas-florais.jpeg": {
+    "src": "/images/quarto-casal-solteiro-mantas-vermelhas-almofadas-florais.jpeg",
+    "w": 1280,
+    "h": 960,
+    "srcSet": "/images/optimized/quarto-casal-solteiro-mantas-vermelhas-almofadas-florais-320.webp 320w, /images/quarto-casal-solteiro-mantas-vermelhas-almofadas-florais.jpeg 1280w"
+  },
+  "/images/quarto-casal-solteiro-mantas-vermelhas-ar-condicionado.jpeg": {
+    "src": "/images/quarto-casal-solteiro-mantas-vermelhas-ar-condicionado.jpeg",
+    "w": 1280,
+    "h": 960,
+    "srcSet": "/images/optimized/quarto-casal-solteiro-mantas-vermelhas-ar-condicionado-320.webp 320w, /images/quarto-casal-solteiro-mantas-vermelhas-ar-condicionado.jpeg 1280w"
+  },
+  "/images/quarto-casal-manta-azul-clara-televisao-bancada.jpeg": {
+    "src": "/images/quarto-casal-manta-azul-clara-televisao-bancada.jpeg",
+    "w": 1280,
+    "h": 960,
+    "srcSet": "/images/optimized/quarto-casal-manta-azul-clara-televisao-bancada-320.webp 320w, /images/quarto-casal-manta-azul-clara-televisao-bancada.jpeg 1280w"
+  },
+  "/images/quarto-casal-solteiro-mantas-bege-almofadas-listradas.jpeg": {
+    "src": "/images/quarto-casal-solteiro-mantas-bege-almofadas-listradas.jpeg",
+    "w": 1280,
+    "h": 960,
+    "srcSet": "/images/optimized/quarto-casal-solteiro-mantas-bege-almofadas-listradas-320.webp 320w, /images/quarto-casal-solteiro-mantas-bege-almofadas-listradas.jpeg 1280w"
+  },
+  "/images/quarto-casal-manta-vinho-almofadas-florais.jpeg": {
+    "src": "/images/quarto-casal-manta-vinho-almofadas-florais.jpeg",
+    "w": 1280,
+    "h": 960,
+    "srcSet": "/images/optimized/quarto-casal-manta-vinho-almofadas-florais-320.webp 320w, /images/quarto-casal-manta-vinho-almofadas-florais.jpeg 1280w"
+  },
+  "/images/quarto-casal-manta-azul-televisao-frigobar.jpeg": {
+    "src": "/images/quarto-casal-manta-azul-televisao-frigobar.jpeg",
+    "w": 1280,
+    "h": 960,
+    "srcSet": "/images/optimized/quarto-casal-manta-azul-televisao-frigobar-320.webp 320w, /images/quarto-casal-manta-azul-televisao-frigobar.jpeg 1280w"
+  },
+  "/images/quarto-casal-manta-azul-almofadas-listradas.jpeg": {
+    "src": "/images/quarto-casal-manta-azul-almofadas-listradas.jpeg",
+    "w": 1280,
+    "h": 960,
+    "srcSet": "/images/optimized/quarto-casal-manta-azul-almofadas-listradas-320.webp 320w, /images/quarto-casal-manta-azul-almofadas-listradas.jpeg 1280w"
+  },
+  "/images/quarto-casal-manta-azul-clara-bancada-frigobar.jpeg": {
+    "src": "/images/quarto-casal-manta-azul-clara-bancada-frigobar.jpeg",
+    "w": 1280,
+    "h": 960,
+    "srcSet": "/images/optimized/quarto-casal-manta-azul-clara-bancada-frigobar-320.webp 320w, /images/quarto-casal-manta-azul-clara-bancada-frigobar.jpeg 1280w"
+  },
+  "/images/quarto-casal-manta-vinho-ar-condicionado-armario.jpeg": {
+    "src": "/images/quarto-casal-manta-vinho-ar-condicionado-armario.jpeg",
+    "w": 1280,
+    "h": 960,
+    "srcSet": "/images/optimized/quarto-casal-manta-vinho-ar-condicionado-armario-320.webp 320w, /images/quarto-casal-manta-vinho-ar-condicionado-armario.jpeg 1280w"
+  },
+  "/images/quarto-casal-manta-vinho-televisao-bancada.jpeg": {
+    "src": "/images/quarto-casal-manta-vinho-televisao-bancada.jpeg",
+    "w": 1280,
+    "h": 960,
+    "srcSet": "/images/optimized/quarto-casal-manta-vinho-televisao-bancada-320.webp 320w, /images/quarto-casal-manta-vinho-televisao-bancada.jpeg 1280w"
+  }
+}

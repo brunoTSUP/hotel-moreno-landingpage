@@ -1,3 +1,5 @@
+import imageVariants from "./image-variants.json";
+
 export const HOTEL = {
   name: "Hotel Moreno",
   fullAddress: "Av. Catanduva, 223 - Itajobi, SP, 15841-110",
@@ -18,9 +20,9 @@ export const HOTEL = {
     "https://maps.google.com/maps?q=Av.%20Catanduva%2C%20223%20-%20Itajobi%2C%20SP%2C%2015841-110&z=17&output=embed",
 };
 
-export type Photo = { src: string; alt: string; w: number; h: number };
+export type Photo = { src: string; alt: string; w: number; h: number; srcSet?: string };
 
-export const PHOTOS = {
+const ORIGINAL_PHOTOS = {
   hero: {
     src: "/images/Fachada moderna do Hotel Moreno (1).png",
     alt: "Fachada do Hotel Moreno com entrada envidraçada e varanda",
@@ -208,6 +210,14 @@ export const PHOTOS = {
     h: 960,
   },
 } satisfies Record<string, Photo>;
+
+// Generated from the original files, including their actual intrinsic dimensions.
+export const PHOTOS = Object.fromEntries(
+  Object.entries(ORIGINAL_PHOTOS).map(([key, photo]) => [
+    key,
+    { ...photo, ...imageVariants[photo.src as keyof typeof imageVariants] },
+  ]),
+) as { [Key in keyof typeof ORIGINAL_PHOTOS]: Photo };
 
 export const GALLERY: Photo[] = [
   PHOTOS.quartoJanelaCompleto,

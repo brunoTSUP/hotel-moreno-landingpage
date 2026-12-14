@@ -36,11 +36,14 @@ function Acomodacoes() {
     <div className="reference-page">
       <section className="relative isolate flex min-h-[60vh] items-end overflow-hidden bg-graphite text-graphite-foreground">
         <img
-          src={PHOTOS.quartoJanelaFechada.src}
-          alt={PHOTOS.quartoJanelaFechada.alt}
-          width={PHOTOS.quartoJanelaFechada.w}
-          height={PHOTOS.quartoJanelaFechada.h}
+          src={PHOTOS.quartoJanelaCompleto.src}
+          srcSet={PHOTOS.quartoJanelaCompleto.srcSet}
+          sizes="100vw"
+          alt={PHOTOS.quartoJanelaCompleto.alt}
+          width={PHOTOS.quartoJanelaCompleto.w}
+          height={PHOTOS.quartoJanelaCompleto.h}
           fetchPriority="high"
+          decoding="async"
           className="absolute inset-0 -z-10 h-full w-full object-cover"
         />
         <div className="absolute inset-0 -z-10 bg-gradient-to-t from-overlay/80 via-overlay/20 to-overlay/40" />
@@ -73,7 +76,9 @@ function Acomodacoes() {
         <div className="container-site">
           <Reveal>
             <p className="eyebrow">Galeria</p>
-            <h2 id="galeria" className="mb-12 mt-4 text-4xl md:text-5xl">Conheça os ambientes</h2>
+            <h2 id="galeria" className="mb-12 mt-4 text-4xl md:text-5xl">
+              Conheça os ambientes
+            </h2>
           </Reveal>
           <Gallery photos={GALLERY} />
         </div>
@@ -90,7 +95,11 @@ function Acomodacoes() {
               <ul className="grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-3">
                 {ROOM.map((r) => (
                   <li key={r.label} className="flex items-center gap-3">
-                    <r.icon className="h-6 w-6 shrink-0 text-accent" strokeWidth={1.4} aria-hidden="true" />
+                    <r.icon
+                      className="h-6 w-6 shrink-0 text-accent"
+                      strokeWidth={1.4}
+                      aria-hidden="true"
+                    />
                     <span>{r.label}</span>
                   </li>
                 ))}
@@ -98,8 +107,8 @@ function Acomodacoes() {
             </Reveal>
           </div>
           <p className="mt-12 border-t border-border pt-6 text-sm text-muted-foreground">
-            As características e configurações das acomodações podem variar. Consulte nossa equipe para mais
-            informações.
+            As características e configurações das acomodações podem variar. Consulte nossa equipe
+            para mais informações.
           </p>
         </div>
       </section>

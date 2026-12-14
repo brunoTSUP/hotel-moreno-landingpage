@@ -110,12 +110,15 @@ function Home() {
             <picture>
               <source
                 media="(max-width: 767.98px)"
-                srcSet={PHOTOS.heroMobile.src}
+                srcSet={PHOTOS.heroMobile.srcSet}
+                sizes="(max-width: 470px) calc(100vw - 40px), 430px"
                 width={PHOTOS.heroMobile.w}
                 height={PHOTOS.heroMobile.h}
               />
               <img
                 src={PHOTOS.hero.src}
+                srcSet={PHOTOS.hero.srcSet}
+                sizes="(max-width: 1360px) calc((100vw - 80px - 4vw) / 2), 608px"
                 alt={PHOTOS.hero.alt}
                 width={PHOTOS.hero.w}
                 height={PHOTOS.hero.h}
@@ -172,10 +175,13 @@ function Home() {
           <Reveal delay={150}>
             <img
               src={PHOTOS.quartoJanelaFechada.src}
+              srcSet={PHOTOS.quartoJanelaFechada.srcSet}
+              sizes="(min-width: 1280px) 560px, (min-width: 1024px) calc((100vw - 160px) / 2), (min-width: 768px) calc(100vw - 80px), calc(100vw - 40px)"
               alt={PHOTOS.quartoJanelaFechada.alt}
               width={PHOTOS.quartoJanelaFechada.w}
               height={PHOTOS.quartoJanelaFechada.h}
               loading="lazy"
+              decoding="async"
               className="aspect-[5/5] w-full rounded-lg object-cover shadow-soft"
             />
           </Reveal>
@@ -270,10 +276,13 @@ function Home() {
                   <div className="overflow-hidden rounded-lg">
                     <img
                       src={c.photo.src}
+                      srcSet={c.photo.srcSet}
+                      sizes="(min-width: 1280px) 379px, (min-width: 768px) calc((100vw - 144px) / 3), calc(100vw - 40px)"
                       alt={c.photo.alt}
                       width={c.photo.w}
                       height={c.photo.h}
                       loading="lazy"
+                      decoding="async"
                       className="aspect-[4/5] w-full object-cover transition-transform duration-700 group-hover:scale-105"
                     />
                   </div>
@@ -292,10 +301,13 @@ function Home() {
           <Reveal className="lg:col-span-7">
             <img
               src={PHOTOS.quartoBanheiro.src}
+              srcSet={PHOTOS.quartoBanheiro.srcSet}
+              sizes="(min-width: 1280px) 700px, (min-width: 1024px) 58vw, (min-width: 768px) calc(100vw - 80px), calc(100vw - 40px)"
               alt={PHOTOS.quartoBanheiro.alt}
               width={PHOTOS.quartoBanheiro.w}
               height={PHOTOS.quartoBanheiro.h}
               loading="lazy"
+              decoding="async"
               className="aspect-[4/3] w-full rounded-lg object-cover shadow-soft"
             />
           </Reveal>

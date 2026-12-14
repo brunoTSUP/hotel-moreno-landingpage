@@ -48,6 +48,8 @@ export function Gallery({ photos }: { photos: Photo[] }) {
             >
               <img
                 src={p.src}
+                srcSet={p.srcSet}
+                sizes="(min-width: 1280px) 389px, (min-width: 1024px) calc((100vw - 112px) / 3), (min-width: 768px) calc((100vw - 96px) / 2), (min-width: 640px) calc((100vw - 56px) / 2), calc(100vw - 40px)"
                 alt={p.alt}
                 width={p.w}
                 height={p.h}
@@ -79,7 +81,10 @@ export function Gallery({ photos }: { photos: Photo[] }) {
           </button>
           <button
             type="button"
-            onClick={(e) => { e.stopPropagation(); go(-1); }}
+            onClick={(e) => {
+              e.stopPropagation();
+              go(-1);
+            }}
             aria-label="Foto anterior"
             className="absolute left-2 top-1/2 grid h-12 w-12 -translate-y-1/2 place-items-center rounded-full text-graphite-foreground hover:bg-graphite-foreground/10 md:left-6"
           >
@@ -90,12 +95,18 @@ export function Gallery({ photos }: { photos: Photo[] }) {
               key={photos[index]!.src}
               src={photos[index]!.src}
               alt={photos[index]!.alt}
+              width={photos[index]!.w}
+              height={photos[index]!.h}
+              decoding="async"
               className="animate-in fade-in max-h-[80vh] w-auto rounded-md object-contain"
             />
           </figure>
           <button
             type="button"
-            onClick={(e) => { e.stopPropagation(); go(1); }}
+            onClick={(e) => {
+              e.stopPropagation();
+              go(1);
+            }}
             aria-label="Próxima foto"
             className="absolute right-2 top-1/2 grid h-12 w-12 -translate-y-1/2 place-items-center rounded-full text-graphite-foreground hover:bg-graphite-foreground/10 md:right-6"
           >
