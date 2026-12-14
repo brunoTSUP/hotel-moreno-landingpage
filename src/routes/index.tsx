@@ -298,7 +298,7 @@ function Home() {
       {/* Experiência */}
       <section className="reference-page py-6">
         <div className="container-site grid items-center gap-10 lg:grid-cols-12">
-          <Reveal className="lg:col-span-7">
+          <Reveal className="order-2 lg:order-1 lg:col-span-7">
             <img
               src={PHOTOS.quartoBanheiro.src}
               srcSet={PHOTOS.quartoBanheiro.srcSet}
@@ -311,7 +311,7 @@ function Home() {
               className="aspect-[4/3] w-full rounded-lg object-cover shadow-soft"
             />
           </Reveal>
-          <Reveal delay={150} className="lg:col-span-5 lg:-ml-24">
+          <Reveal delay={150} className="order-1 lg:order-2 lg:col-span-5 lg:-ml-24">
             <div className="rounded-lg bg-surface p-8 shadow-soft md:p-12">
               <span className="block h-px w-12" />
               <h2 className="mt-6 text-3xl leading-tight md:text-4xl">
