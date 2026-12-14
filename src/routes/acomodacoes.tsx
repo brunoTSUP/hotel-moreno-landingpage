@@ -36,10 +36,10 @@ function Acomodacoes() {
     <div className="reference-page">
       <section className="relative isolate flex min-h-[60vh] items-end overflow-hidden bg-graphite text-graphite-foreground">
         <img
-          src={PHOTOS.quartoJanela.src}
-          alt={PHOTOS.quartoJanela.alt}
-          width={PHOTOS.quartoJanela.w}
-          height={PHOTOS.quartoJanela.h}
+          src={PHOTOS.quartoJanelaFechada.src}
+          alt={PHOTOS.quartoJanelaFechada.alt}
+          width={PHOTOS.quartoJanelaFechada.w}
+          height={PHOTOS.quartoJanelaFechada.h}
           fetchPriority="high"
           className="absolute inset-0 -z-10 h-full w-full object-cover"
         />
