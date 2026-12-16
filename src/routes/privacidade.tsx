@@ -1,22 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { HOTEL } from "@/lib/site";
-
-const TITLE = "Política de Privacidade | Hotel Moreno - Itajobi SP";
-const DESC = "Saiba como o site do Hotel Moreno trata as informações enviadas pelos visitantes.";
+import { pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/privacidade")({
-  head: () => ({
-    meta: [
-      { title: TITLE },
-      { name: "description", content: DESC },
-      { property: "og:title", content: TITLE },
-      { property: "og:description", content: DESC },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
-      { name: "twitter:title", content: TITLE },
-      { name: "twitter:description", content: DESC },
-    ],
-  }),
+  head: () => pageHead("/privacidade"),
   component: Privacidade,
 });
 

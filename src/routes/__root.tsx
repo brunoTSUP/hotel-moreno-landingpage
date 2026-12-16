@@ -14,32 +14,7 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
-
-const HOTEL_SCHEMA = {
-  "@context": "https://schema.org",
-  "@type": "Hotel",
-  name: "Hotel Moreno",
-  telephone: "+55-17-3546-1608",
-  email: "hotelmorenoitajobi@gmail.com",
-  numberOfRooms: 31,
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: "Av. Catanduva, 223",
-    addressLocality: "Itajobi",
-    addressRegion: "SP",
-    postalCode: "15841-110",
-    addressCountry: "BR",
-  },
-  amenityFeature: [
-    "Café da manhã",
-    "Wi-Fi",
-    "Estacionamento",
-    "Fechaduras eletrônicas",
-    "Ar-condicionado",
-    "Televisão",
-    "Frigobar",
-  ].map((name) => ({ "@type": "LocationFeatureSpecification", name, value: true })),
-};
+import { NOT_FOUND_HEAD } from "@/lib/seo";
 
 function NotFoundComponent() {
   return (
@@ -103,17 +78,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
-    meta: [
-      { title: "Hotel Moreno | Itajobi - SP" },
-      {
-        name: "description",
-        content: "Hotel Moreno em Itajobi - SP: quartos, Wi-Fi, estacionamento e café da manhã.",
-      },
-      { property: "og:site_name", content: "Hotel Moreno" },
-      { property: "og:locale", content: "pt_BR" },
-      { name: "theme-color", content: "#252A2E" },
-    ],
-    scripts: [{ type: "application/ld+json", children: JSON.stringify(HOTEL_SCHEMA) }],
+    meta: [...NOT_FOUND_HEAD.meta, { name: "theme-color", content: "#252A2E" }],
   }),
   component: RootComponent,
   notFoundComponent: NotFoundComponent,

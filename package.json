@@ -5,8 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite dev",
-    "build": "vite build && node scripts/static-routes.mjs",
-    "build:dev": "vite build --mode development && node scripts/static-routes.mjs",
+    "build": "vite build && node --experimental-strip-types scripts/static-routes.mjs",
+    "build:dev": "vite build --mode development && node --experimental-strip-types scripts/static-routes.mjs",
     "typecheck": "tsc --noEmit",
     "preview": "vite preview",
     "lint": "eslint .",

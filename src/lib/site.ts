@@ -1,4 +1,4 @@
-import imageVariants from "./image-variants.json";
+import imageVariants from "./image-variants.json" with { type: "json" };
 
 export const HOTEL = {
   name: "Hotel Moreno",

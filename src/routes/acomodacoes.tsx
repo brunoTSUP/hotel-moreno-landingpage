@@ -4,24 +4,10 @@ import { Reveal } from "@/components/layout/Reveal";
 import { CtaSection } from "@/components/layout/CtaSection";
 import { Gallery } from "@/components/rooms/Gallery";
 import { GALLERY, PHOTOS } from "@/lib/site";
-
-const TITLE = "Quartos e Acomodações | Itajobi SP";
-const DESC =
-  "Conheça as acomodações do Hotel Moreno. Quartos confortáveis com ar-condicionado, TV, frigobar, Wi-Fi e fechaduras eletrônicas.";
+import { pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/acomodacoes")({
-  head: () => ({
-    meta: [
-      { title: TITLE },
-      { name: "description", content: DESC },
-      { property: "og:title", content: TITLE },
-      { property: "og:description", content: DESC },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: TITLE },
-      { name: "twitter:description", content: DESC },
-    ],
-  }),
+  head: () => pageHead("/acomodacoes"),
   component: Acomodacoes,
 });
 

@@ -22,24 +22,10 @@ import {
   DrawerTitle,
 } from "@/components/ui/drawer";
 import { HOTEL, PHOTOS } from "@/lib/site";
-
-const TITLE = "Hotel Moreno | Itajobi - SP";
-const DESC =
-  "Conheça o Hotel Moreno. Quartos climátizados, Wi-Fi, estacionamento, café da manhã e ambientes confortáveis. Entre em contato!";
+import { pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title: TITLE },
-      { name: "description", content: DESC },
-      { property: "og:title", content: TITLE },
-      { property: "og:description", content: DESC },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: TITLE },
-      { name: "twitter:description", content: DESC },
-    ],
-  }),
+  head: () => pageHead("/"),
   component: Home,
 });
 

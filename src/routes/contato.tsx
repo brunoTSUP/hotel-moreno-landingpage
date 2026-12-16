@@ -4,24 +4,10 @@ import { useEffect, useRef, useState } from "react";
 import { referenceBtn as btn } from "@/components/ui/btn";
 import { Reveal } from "@/components/layout/Reveal";
 import { HOTEL } from "@/lib/site";
-
-const TITLE = "Contato e Localização | Itajobi SP";
-const DESC =
-  "Entre em contato com o Hotel Moreno. Consulte disponibilidade pelo WhatsApp (17) 99715-1608 ou telefone (17) 3546-1608.";
+import { pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/contato")({
-  head: () => ({
-    meta: [
-      { title: TITLE },
-      { name: "description", content: DESC },
-      { property: "og:title", content: TITLE },
-      { property: "og:description", content: DESC },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: TITLE },
-      { name: "twitter:description", content: DESC },
-    ],
-  }),
+  head: () => pageHead("/contato"),
   component: Contato,
 });
 
