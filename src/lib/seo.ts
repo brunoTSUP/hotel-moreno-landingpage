@@ -1,7 +1,7 @@
-import { HOTEL } from "./site.ts";
+import { HOTEL, PHOTOS } from "./site.ts";
 
 const SITE_URL = "https://hotelmoreno.com.br/";
-const IMAGE_URL = `${SITE_URL}images/fachada.jpeg`;
+const IMAGE_URL = new URL(PHOTOS.hero.src, SITE_URL).href;
 const IMAGE_ALT = "Fachada do Hotel Moreno em Itajobi, SP";
 
 const PAGES = {

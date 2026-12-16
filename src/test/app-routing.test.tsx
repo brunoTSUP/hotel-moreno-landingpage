@@ -37,13 +37,9 @@ describe("App routing", () => {
 
   it.each([
     ["/", "Hospedagem para diferentes momentos da sua viagem", "Hotel Moreno | Itajobi - SP"],
-    ["/acomodacoes/", "Nossas acomodações", "Quartos e Acomodações | Itajobi SP"],
-    ["/contato/", "Entre em contato", "Contato e Localização | Itajobi SP"],
-    [
-      "/privacidade/",
-      "Política de Privacidade",
-      "Política de Privacidade | Hotel Moreno - Itajobi SP",
-    ],
+    ["/acomodacoes/", "Nossas acomodações", "Quartos e Acomodações | Hotel Moreno"],
+    ["/contato/", "Entre em contato", "Contato e Localização | Hotel Moreno"],
+    ["/privacidade/", "Política de Privacidade", "Política de Privacidade | Hotel Moreno"],
   ])("renders %s directly in the browser with its metadata", async (path, heading, title) => {
     const router = createRouter({
       routeTree,
@@ -88,7 +84,7 @@ describe("App routing", () => {
       "href",
       "https://wa.me/5517997151608",
     );
-    expect(document.title).toBe("Contato e Localização | Itajobi SP");
+    expect(document.title).toBe("Contato e Localização | Hotel Moreno");
     expect(document.head.querySelector('link[rel="canonical"]')).toHaveAttribute(
       "href",
       "https://hotelmoreno.com.br/contato/",

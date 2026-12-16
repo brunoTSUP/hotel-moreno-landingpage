@@ -35,12 +35,6 @@ const ORIGINAL_PHOTOS = {
     w: 1024,
     h: 1536,
   },
-  fachada: {
-    src: "/images/fachada.jpeg",
-    alt: "Fachada moderna do Hotel Moreno em Itajobi",
-    w: 375,
-    h: 625,
-  },
   quartoCasalSolteiro: {
     src: "/images/quarto-casal-solteiro.jpeg",
     alt: "Quarto com cama de casal e cama de solteiro, manta vermelha e painel amadeirado",
