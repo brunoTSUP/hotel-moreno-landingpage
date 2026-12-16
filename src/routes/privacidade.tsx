@@ -13,6 +13,8 @@ export const Route = createFileRoute("/privacidade")({
       { property: "og:description", content: DESC },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
+      { name: "twitter:title", content: TITLE },
+      { name: "twitter:description", content: DESC },
     ],
   }),
   component: Privacidade,

@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import {
   ArrowRight,
   Cctv,
@@ -23,9 +23,9 @@ import {
 } from "@/components/ui/drawer";
 import { HOTEL, PHOTOS } from "@/lib/site";
 
-const TITLE = "Hotel Moreno | Hotel e Hospedagem em Itajobi - SP";
+const TITLE = "Hotel Moreno | Itajobi - SP";
 const DESC =
-  "Conheça o Hotel Moreno em Itajobi - SP. Quartos climátizados, Wi-Fi, estacionamento, café da manhã e ambientes confortáveis. Entre em contato!";
+  "Conheça o Hotel Moreno. Quartos climátizados, Wi-Fi, estacionamento, café da manhã e ambientes confortáveis. Entre em contato!";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -36,6 +36,8 @@ export const Route = createFileRoute("/")({
       { property: "og:description", content: DESC },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: TITLE },
+      { name: "twitter:description", content: DESC },
     ],
   }),
   component: Home,
@@ -100,6 +102,7 @@ const FEATURED = [
 
 function Home() {
   const [isBreakfastDrawerOpen, setIsBreakfastDrawerOpen] = useState(false);
+  const breakfastTriggerRef = useRef<HTMLButtonElement>(null);
 
   return (
     <>
@@ -206,28 +209,32 @@ function Home() {
                 <li
                   key={f.title}
                   className={`bg-background ${isBreakfast ? "cursor-pointer transition-colors hover:bg-surface" : ""}`}
-                  onClick={isBreakfast ? () => setIsBreakfastDrawerOpen(true) : undefined}
-                  onKeyDown={
-                    isBreakfast
-                      ? (event) => {
-                          if (event.key === "Enter" || event.key === " ") {
-                            event.preventDefault();
-                            setIsBreakfastDrawerOpen(true);
-                          }
-                        }
-                      : undefined
-                  }
-                  role={isBreakfast ? "button" : undefined}
-                  tabIndex={isBreakfast ? 0 : undefined}
-                  aria-haspopup={isBreakfast ? "dialog" : undefined}
                 >
                   <Reveal
                     delay={i * 60}
-                    className="h-full p-8 transition-colors duration-300 hover:bg-surface"
+                    className={`h-full p-8 transition-colors duration-300 hover:bg-surface ${isBreakfast ? "relative" : ""}`}
                   >
                     <f.icon className="h-7 w-7 text-accent" strokeWidth={1.4} aria-hidden="true" />
-                    <h3 className="mt-6 text-xl">{f.title}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{f.text}</p>
+                    <h3 id={isBreakfast ? "breakfast-title" : undefined} className="mt-6 text-xl">
+                      {f.title}
+                    </h3>
+                    <p
+                      id={isBreakfast ? "breakfast-description" : undefined}
+                      className="mt-2 text-sm leading-relaxed text-muted-foreground"
+                    >
+                      {f.text}
+                    </p>
+                    {isBreakfast && (
+                      <button
+                        ref={breakfastTriggerRef}
+                        type="button"
+                        className="absolute inset-0 cursor-pointer"
+                        aria-labelledby="breakfast-title"
+                        aria-describedby="breakfast-description"
+                        aria-haspopup="dialog"
+                        onClick={() => setIsBreakfastDrawerOpen(true)}
+                      />
+                    )}
                   </Reveal>
                 </li>
               );
@@ -235,7 +242,13 @@ function Home() {
           </ul>
 
           <Drawer open={isBreakfastDrawerOpen} onOpenChange={setIsBreakfastDrawerOpen}>
-            <DrawerContent className="border-border bg-surface">
+            <DrawerContent
+              className="border-border bg-surface"
+              onCloseAutoFocus={(event) => {
+                event.preventDefault();
+                breakfastTriggerRef.current?.focus();
+              }}
+            >
               <DrawerHeader className="container-site px-6 pb-10 pt-8 text-left sm:px-8">
                 <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-full bg-accent/10 text-accent">
                   <Coffee className="h-6 w-6" strokeWidth={1.4} aria-hidden="true" />

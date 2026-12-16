@@ -5,9 +5,9 @@ import { referenceBtn as btn } from "@/components/ui/btn";
 import { Reveal } from "@/components/layout/Reveal";
 import { HOTEL } from "@/lib/site";
 
-const TITLE = "Contato e Localização | Hotel Moreno - Itajobi SP";
+const TITLE = "Contato e Localização | Itajobi SP";
 const DESC =
-  "Entre em contato com o Hotel Moreno em Itajobi - SP. Consulte disponibilidade pelo WhatsApp (17) 99715-1608 ou telefone (17) 3546-1608.";
+  "Entre em contato com o Hotel Moreno. Consulte disponibilidade pelo WhatsApp (17) 99715-1608 ou telefone (17) 3546-1608.";
 
 export const Route = createFileRoute("/contato")({
   head: () => ({
@@ -18,6 +18,8 @@ export const Route = createFileRoute("/contato")({
       { property: "og:description", content: DESC },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: TITLE },
+      { name: "twitter:description", content: DESC },
     ],
   }),
   component: Contato,

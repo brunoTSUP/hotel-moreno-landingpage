@@ -5,9 +5,9 @@ import { CtaSection } from "@/components/layout/CtaSection";
 import { Gallery } from "@/components/rooms/Gallery";
 import { GALLERY, PHOTOS } from "@/lib/site";
 
-const TITLE = "Quartos e Acomodações | Hotel Moreno - Itajobi SP";
+const TITLE = "Quartos e Acomodações | Itajobi SP";
 const DESC =
-  "Conheça as acomodações do Hotel Moreno em Itajobi. Quartos confortáveis com ar-condicionado, TV, frigobar e banheiro privativo.";
+  "Conheça as acomodações do Hotel Moreno. Quartos confortáveis com ar-condicionado, TV, frigobar, Wi-Fi e fechaduras eletrônicas.";
 
 export const Route = createFileRoute("/acomodacoes")({
   head: () => ({
@@ -18,6 +18,8 @@ export const Route = createFileRoute("/acomodacoes")({
       { property: "og:description", content: DESC },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: TITLE },
+      { name: "twitter:description", content: DESC },
     ],
   }),
   component: Acomodacoes,
