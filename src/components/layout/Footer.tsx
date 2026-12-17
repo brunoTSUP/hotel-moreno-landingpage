@@ -53,9 +53,27 @@ export function Footer() {
         </div>
       </div>
       <div className="border-t border-graphite-foreground/10">
-        <div className="container-site flex flex-col gap-2 py-6 text-xs opacity-60 sm:flex-row sm:justify-between">
-          <p>© 2026 Hotel Moreno. Todos os direitos reservados.</p>
-          <Link to="/privacidade" className="hover:opacity-100">Política de Privacidade</Link>
+        <div className="container-site flex flex-col items-start gap-4 py-6 text-xs sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+          <p className="opacity-60">© 2026 Hotel Moreno. Todos os direitos reservados.</p>
+          <Link to="/privacidade" className="opacity-60 hover:opacity-100">Política de Privacidade</Link>
+          <div className="flex items-center gap-2">
+            <span className="opacity-80">Desenvolvido por</span>
+            <a
+              href="https://ggt.digital"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-2 opacity-80 hover:opacity-100"
+            >
+              <span className="inline-flex items-center gap-2 whitespace-nowrap font-[Arial,sans-serif]">
+                <span className="text-[30px] leading-none font-bold tracking-tight">GGT</span>
+                <span className="border-l border-current/30 py-1 pl-2 text-[6px] leading-tight uppercase">
+                  Transformação
+                  <br />
+                  Empresarial
+                </span>
+              </span>
+            </a>
+          </div>
         </div>
       </div>
     </footer>
